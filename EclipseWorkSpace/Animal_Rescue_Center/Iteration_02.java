@@ -27,7 +27,7 @@ public class Iteration_02
 		rescueSetUp(fileName, center);
 		System.out.printf("%.2f\n", center.calculateAverageDailyFood());
 		center.displayAnimalsAtOrAboveAverageDailyFood(center.calculateAverageDailyFood());
-		center.displayAnimalResults();	
+		runAnalysis(center);	
 		//end of testing
 		} catch(FileNotFoundException exception) {
 			System.out.println("Error: Unable to find file " + fileName);
@@ -51,8 +51,8 @@ public class Iteration_02
 		fileScanner.close();
 	}// end rescueCenterSetUp
 
-	public static void displayProgramSummary() {
-		//finish display animal results method in rescue center class first you dingdong
+	public static void runAnalysis(RescueCenter rescue) {
+		rescue.displayAnimalResults();//finish display animal results method in rescue center class first you dingdong
 	}//end display ProgramSummary
 }// end class
 
@@ -79,6 +79,16 @@ class Animal
 	{
 		return name;
 	}// end method getAnimalName
+	
+	public String getSpecies()
+	{
+		return species;
+	}// end getSpecies method
+	
+	public double getWeight()
+	{
+		return weight;
+	}// end getWeight method
 	
 	public double getDailyFoodAmount()
 	{
@@ -183,8 +193,16 @@ class RescueCenter {
 		System.out.printf("========== %s Summary ==========\n\n", rescueName);
 		System.out.printf("Rescue Name: %s\n", rescueName);
 		System.out.printf("Maximum number of animals: %d\n", animals.length);
-		System.out.printf("Current number of animals: %d\n", animalCount);
-		System.out.printf("");
+		System.out.printf("Current number of animals: %d\n\n", animalCount);
+		for(int index = 0; index < animalCount; index++) {
+			System.out.printf("Name: %s\n", animals[index].getAnimalName());
+			System.out.printf("Species: %s\n", animals[index].getSpecies());
+			System.out.printf("Weight: %.1f lbs\n", animals[index].getWeight());
+			System.out.printf("Weight Category: %s\n", animals[index].determineWeightCategory());
+			System.out.printf("Daily food amount: %.2f cups\n", animals[index].getDailyFoodAmount());
+			System.out.printf("Weekly food amount: %.2f cups\n", animals[index].calculateWeeklyFood());
+			System.out.printf("----------------------------------------\n");
+		}
 	}//end displayAnimalResults
 	
 }//end RescueCenter class
