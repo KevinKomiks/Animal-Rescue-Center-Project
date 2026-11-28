@@ -20,13 +20,11 @@ public class Iteration_02
 
 	public static void main(String[] args)
 	{
-		String fileName = "Animals1.txt";
+		String fileName = "Animals2.txt";
 		try {
 			//testing
-		RescueCenter center = new RescueCenter("Lil' Saves", 4);
+		RescueCenter center = new RescueCenter("Average Rescue Center", 4);
 		rescueSetUp(fileName, center);
-		System.out.printf("%.2f\n", center.calculateAverageDailyFood());
-		center.displayAnimalsAtOrAboveAverageDailyFood(center.calculateAverageDailyFood());
 		runAnalysis(center);	
 		//end of testing
 		} catch(FileNotFoundException exception) {
@@ -202,7 +200,14 @@ class RescueCenter {
 			System.out.printf("Daily food amount: %.2f cups\n", animals[index].getDailyFoodAmount());
 			System.out.printf("Weekly food amount: %.2f cups\n", animals[index].calculateWeeklyFood());
 			System.out.printf("----------------------------------------\n");
-		}
+		}//end loop
+		//prints Rescue Center Food Analysis
+		System.out.printf("========== %s Food Analysis ==========\n", rescueName);
+		System.out.printf("Total number of animals: %d\n", animalCount);
+		System.out.printf("Total weekly food required: %.2f cups\n", calculateTotalWeeklyFood());
+		System.out.printf("Average daily food amount: %.2f cups\n", calculateAverageDailyFood());
+		displayAnimalsAtOrAboveAverageDailyFood(calculateAverageDailyFood());
+		System.out.printf("========================================");
 	}//end displayAnimalResults
 	
 }//end RescueCenter class
