@@ -20,19 +20,23 @@ public class Iteration_02
 
 	public static void main(String[] args)
 	{
-		String fileName = "Animals2.txt";
+		String fileName = "Animals1.txt";
 		try {
-		RescueCenter center = new RescueCenter("Scent-ter", 4);
+			//testing
+		RescueCenter center = new RescueCenter("Lil' Saves", 4);
 		rescueSetUp(fileName, center);
 		System.out.printf("%.2f\n", center.calculateAverageDailyFood());
 		center.displayAnimalsAtOrAboveAverageDailyFood(center.calculateAverageDailyFood());
+		center.displayAnimalResults();	
+		//end of testing
 		} catch(FileNotFoundException exception) {
 			System.out.println("Error: Unable to find file " + fileName);
-		}
+		} // prints an error if it cannot read the file with the given name
 	}// end main
 	
 	public static void rescueSetUp(String fileName, RescueCenter rescue) throws FileNotFoundException
 	{
+		// constructing the file and scanner
 		File inputFileName = new File(fileName);
 		Scanner fileScanner = new Scanner(inputFileName);
 		// reads the animals name. species, weight and daily food from text file
@@ -47,6 +51,9 @@ public class Iteration_02
 		fileScanner.close();
 	}// end rescueCenterSetUp
 
+	public static void displayProgramSummary() {
+		//finish display animal results method in rescue center class first you dingdong
+	}//end display ProgramSummary
 }// end class
 
 class Animal
@@ -171,5 +178,13 @@ class RescueCenter {
 			}//end if
 		}//end loop
 	}//end displayAnimalsAtOrAboveAverageDailyFood method
+	
+	public void displayAnimalResults() {
+		System.out.printf("========== %s Summary ==========\n\n", rescueName);
+		System.out.printf("Rescue Name: %s\n", rescueName);
+		System.out.printf("Maximum number of animals: %d\n", animals.length);
+		System.out.printf("Current number of animals: %d\n", animalCount);
+		System.out.printf("");
+	}//end displayAnimalResults
 	
 }//end RescueCenter class
