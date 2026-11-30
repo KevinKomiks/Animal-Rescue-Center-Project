@@ -11,22 +11,24 @@ import java.util.Scanner;
  */
 public class Iteration_02
 {
-
-	/**
-	 * @param args
-	 *            Implement and Test the Animal Class Implement and Test the
-	 *            RescueCenter Class
+	/*
+	 * Name: Kevin Gankhuyag
+	 * Class: CS1050
+	 * Description: Animal Rescue Center Analysis - Iteration 02
 	 */
 
 	public static void main(String[] args)
 	{
-		String fileName = "Animals1.txt";
+		String fileName = "rescue3.txt";
 		try {
-			//testing
-		RescueCenter center = new RescueCenter("Average Rescue Center", 4);
+			//constructing the rescue center
+		RescueCenter center = new RescueCenter("Happy Tails Rescue", 5);
+			//adding animals from file to rescue center
 		rescueSetUp(fileName, center);
+			//displaying the animals
+		displayProgramSummary(center);
+			//displaying the analysis and the writing to file
 		runAnalysis(center);
-		center.writeAnimalsToFile("RescueCenterOutput.txt");
 		//end of testing
 		} catch(FileNotFoundException exception) {
 			System.out.println("Error: Unable to find file " + fileName);
@@ -39,21 +41,35 @@ public class Iteration_02
 		File inputFileName = new File(fileName);
 		Scanner fileScanner = new Scanner(inputFileName);
 		System.out.printf("Reading file: %s\n", fileName);
-		// reads the animals name. species, weight and daily food from text file
+		// reads the animals name, species, weight and daily food from text file
 		while (fileScanner.hasNext()) {
 			String name = fileScanner.next();
 			String species = fileScanner.next();
 			double weight = fileScanner.nextDouble();
 			double dailyFood = fileScanner.nextDouble();
+			//constructs and adds the animal using the read attributes
 			Animal animal = new Animal(name, species, weight, dailyFood);
 			rescue.addAnimal(animal);
 		} // end loop
 		fileScanner.close();
 	}// end rescueCenterSetUp
 
-	public static void runAnalysis(RescueCenter rescue) {
-		rescue.displayAnimalResults();//finish display animal results method in rescue center class first you dingdong
+	public static void displayProgramSummary(RescueCenter rescue) {
+		//prints rescue center summary and animals inside
+		rescue.displayAnimalResults();
 	}//end display ProgramSummary
+	
+	public static void runAnalysis(RescueCenter rescue) throws FileNotFoundException {
+		//prints the analysis and writes to file
+		//prints Rescue Center Food Analysis
+				System.out.printf("========== %s Food Analysis ==========\n", rescue.getRescueName());
+				System.out.printf("Total number of animals: %d\n", rescue.getAnimalCount());
+				System.out.printf("Total weekly food required: %.2f cups\n", rescue.calculateTotalWeeklyFood());
+				System.out.printf("Average daily food amount: %.2f cups\n", rescue.calculateAverageDailyFood());
+				rescue.displayAnimalsAtOrAboveAverageDailyFood();
+				System.out.printf("========================================");
+		rescue.writeAnimalsToFile("RescueCenterOutput.txt");
+	}//end runAnalysis
 }// end class
 
 class Animal
@@ -101,6 +117,7 @@ class Animal
 	}// end method calculateWeeklyFood
 	
 	public String determineWeightCategory() {
+		// returns the string value based on weight value
 		String weightCategory;
 		if (weight >= 100)
 		{
@@ -119,7 +136,7 @@ class Animal
 	}//end method determineWeightCategory
 	
 	public void displayAnimalAnalysis()
-	{
+	{ // prints the animal summary
 		System.out.println("---------- Animal Summary ----------");
 		System.out.printf("Animal name: %s\n", name);
 		System.out.printf("Weight: %.2f lbs\n", weight);
@@ -160,11 +177,12 @@ class RescueCenter {
 		if (animalCount < animals.length) {
 		animals[animalCount] = animal;
 		animalCount++;
-		}
+		} // if current animals in rescue center the same as max, it prints that the rescue center is full
 		else System.out.printf("%s is full. Can't add %s\n", rescueName, animal.getAnimalName());
 	}//end add animal
 	
 	public double calculateTotalWeeklyFood() {
+		// adds all the weekly food from each animal and returns the value
 		double currentTotalWeekly = 0;
 		for(int index = 0; index < animalCount; index++) {
 			currentTotalWeekly += animals[index].calculateWeeklyFood();
@@ -173,6 +191,7 @@ class RescueCenter {
 	}//end calculateTotalWeeklyFood
 	
 	public double calculateAverageDailyFood() {
+		//adds all the daily food from animals and divides it by the current amount of animals in the rescue center and returns the value
 		double sum = 0;
 		for(int index = 0; index < animalCount; index++) {
 			sum += animals[index].getDailyFoodAmount();
@@ -180,10 +199,11 @@ class RescueCenter {
 		return sum/animalCount;
 	}//end calculateAverageDailyFood method
 	
-	public void displayAnimalsAtOrAboveAverageDailyFood(double average) {
-		System.out.println("Animals at or Above Daily Food Amount:");
+	public void displayAnimalsAtOrAboveAverageDailyFood() {
+		// displays animals that are above the average daily food amount
+		System.out.println("Animals at or the Above Daily Food Amount:");
 		for(int index = 0; index < animalCount; index++) {
-			if (animals[index].getDailyFoodAmount() >= average) {
+			if (animals[index].getDailyFoodAmount() >= calculateAverageDailyFood()) {
 				System.out.printf("%s: %.2f\n",animals[index].getAnimalName(), animals[index].getDailyFoodAmount());
 			}//end if
 		}//end loop
@@ -204,27 +224,34 @@ class RescueCenter {
 			System.out.printf("Daily food amount: %.2f cups\n", animals[index].getDailyFoodAmount());
 			System.out.printf("Weekly food amount: %.2f cups\n", animals[index].calculateWeeklyFood());
 			System.out.printf("----------------------------------------\n");
-		}//end loop
-		//prints Rescue Center Food Analysis
-		System.out.printf("========== %s Food Analysis ==========\n", rescueName);
-		System.out.printf("Total number of animals: %d\n", animalCount);
-		System.out.printf("Total weekly food required: %.2f cups\n", calculateTotalWeeklyFood());
-		System.out.printf("Average daily food amount: %.2f cups\n", calculateAverageDailyFood());
-		displayAnimalsAtOrAboveAverageDailyFood(calculateAverageDailyFood());
-		System.out.printf("========================================");
+			}//end loop
 	}//end displayAnimalResults
 	
-	public void writeAnimalsToFile(String fileName) throws FileNotFoundException {
-		//making a file to print results
+	public void writeAnimalsToFile(String fileName) throws FileNotFoundException {	
+		//making a file to print analysis
 		File fileOutput = new File(fileName);
 		PrintWriter writer = new PrintWriter(fileOutput);
-		//printing analysis
-		writer.printf("test");
+		//printing summary to file
+		writer.printf("========== %s Summary ==========\n\n", rescueName);
+		writer.printf("Rescue Name: %s\n", rescueName);
+		writer.printf("Maximum number of animals: %d\n", animals.length);
+		writer.printf("Current number of animals: %d\n\n", animalCount);
+		//loop for printing each variable per animal
+		for(int index = 0; index < animalCount; index++) {
+		writer.printf("Name: %s\n", animals[index].getAnimalName());
+		writer.printf("Species: %s\n", animals[index].getSpecies());
+		writer.printf("Weight: %.1f lbs\n", animals[index].getWeight());
+		writer.printf("Weight Category: %s\n", animals[index].determineWeightCategory());
+		writer.printf("Daily food amount: %.2f cups\n", animals[index].getDailyFoodAmount());
+		writer.printf("Weekly food amount: %.2f cups\n", animals[index].calculateWeeklyFood());
+		writer.printf("----------------------------------------\n");
+		}//end loop
+		//printing analysis to file
 		writer.printf("========== %s Food Analysis ==========\n", rescueName);
 		writer.printf("Total number of animals: %d\n", animalCount);
 		writer.printf("Total weekly food required: %.2f cups\n", calculateTotalWeeklyFood());
 		writer.printf("Average daily food amount: %.2f cups\n", calculateAverageDailyFood());
-		writer.printf("Animals at or Above Daily Food Amount:\n");
+		writer.printf("Animals at or Above the Daily Food Amount:\n");
 		for(int index = 0; index < animalCount; index++) {
 			if (animals[index].getDailyFoodAmount() >= calculateAverageDailyFood()) {
 				writer.printf("%s: %.2f\n",animals[index].getAnimalName(), animals[index].getDailyFoodAmount());
@@ -232,7 +259,7 @@ class RescueCenter {
 		}//end loop
 		writer.printf("=======================================");
 		writer.close();
-		// confirms that it printed and shows where the written file is
+		// shows where the written file is
 		System.out.println("\nResults written to file:\n " + fileOutput.getAbsolutePath());
 	}//end writeAnimalsToFile method
 	
