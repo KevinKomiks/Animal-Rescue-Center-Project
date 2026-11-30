@@ -20,12 +20,13 @@ public class Iteration_02
 
 	public static void main(String[] args)
 	{
-		String fileName = "Animals2.txt";
+		String fileName = "Animals1.txt";
 		try {
 			//testing
 		RescueCenter center = new RescueCenter("Average Rescue Center", 4);
 		rescueSetUp(fileName, center);
-		runAnalysis(center);	
+		runAnalysis(center);
+		center.writeAnimalsToFile("RescueCenterOutput.txt");
 		//end of testing
 		} catch(FileNotFoundException exception) {
 			System.out.println("Error: Unable to find file " + fileName);
@@ -37,6 +38,7 @@ public class Iteration_02
 		// constructing the file and scanner
 		File inputFileName = new File(fileName);
 		Scanner fileScanner = new Scanner(inputFileName);
+		System.out.printf("Reading file: %s\n", fileName);
 		// reads the animals name. species, weight and daily food from text file
 		while (fileScanner.hasNext()) {
 			String name = fileScanner.next();
@@ -159,7 +161,7 @@ class RescueCenter {
 		animals[animalCount] = animal;
 		animalCount++;
 		}
-		else System.out.println("Error: Rescue Center full");
+		else System.out.printf("%s is full. Can't add %s\n", rescueName, animal.getAnimalName());
 	}//end add animal
 	
 	public double calculateTotalWeeklyFood() {
@@ -188,10 +190,12 @@ class RescueCenter {
 	}//end displayAnimalsAtOrAboveAverageDailyFood method
 	
 	public void displayAnimalResults() {
+		//prints Rescue Center Summary
 		System.out.printf("========== %s Summary ==========\n\n", rescueName);
 		System.out.printf("Rescue Name: %s\n", rescueName);
 		System.out.printf("Maximum number of animals: %d\n", animals.length);
 		System.out.printf("Current number of animals: %d\n\n", animalCount);
+		//loop for printing each variable per animal
 		for(int index = 0; index < animalCount; index++) {
 			System.out.printf("Name: %s\n", animals[index].getAnimalName());
 			System.out.printf("Species: %s\n", animals[index].getSpecies());
@@ -209,5 +213,27 @@ class RescueCenter {
 		displayAnimalsAtOrAboveAverageDailyFood(calculateAverageDailyFood());
 		System.out.printf("========================================");
 	}//end displayAnimalResults
+	
+	public void writeAnimalsToFile(String fileName) throws FileNotFoundException {
+		//making a file to print results
+		File fileOutput = new File(fileName);
+		PrintWriter writer = new PrintWriter(fileOutput);
+		//printing analysis
+		writer.printf("test");
+		writer.printf("========== %s Food Analysis ==========\n", rescueName);
+		writer.printf("Total number of animals: %d\n", animalCount);
+		writer.printf("Total weekly food required: %.2f cups\n", calculateTotalWeeklyFood());
+		writer.printf("Average daily food amount: %.2f cups\n", calculateAverageDailyFood());
+		writer.printf("Animals at or Above Daily Food Amount:\n");
+		for(int index = 0; index < animalCount; index++) {
+			if (animals[index].getDailyFoodAmount() >= calculateAverageDailyFood()) {
+				writer.printf("%s: %.2f\n",animals[index].getAnimalName(), animals[index].getDailyFoodAmount());
+			}//end if
+		}//end loop
+		writer.printf("=======================================");
+		writer.close();
+		// confirms that it printed and shows where the written file is
+		System.out.println("\nResults written to file:\n " + fileOutput.getAbsolutePath());
+	}//end writeAnimalsToFile method
 	
 }//end RescueCenter class
