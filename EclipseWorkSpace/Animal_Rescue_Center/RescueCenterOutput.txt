@@ -2,33 +2,41 @@
 
 Rescue Name: Happy Tails Rescue
 Maximum number of animals: 5
-Current number of animals: 3
+Current number of animals: 4
 
-Name: Kevin
-Species: dog
-Weight: 90.0 lbs
-Weight Category: Large
-Daily food amount: 6.00 cups
-Weekly food amount: 42.00 cups
+Name: Luna
+Species: Dog
+Weight: 20.0 lbs
+Weight Category: Medium
+Daily food amount: 1.50 cups
+Weekly food amount: 10.50 cups
 ----------------------------------------
-Name: Brian
-Species: dog
-Weight: 75.0 lbs
-Weight Category: Large
-Daily food amount: 7.00 cups
-Weekly food amount: 49.00 cups
+Name: Pip
+Species: Bird
+Weight: 0.8 lbs
+Weight Category: Small
+Daily food amount: 0.10 cups
+Weekly food amount: 0.70 cups
 ----------------------------------------
-Name: Esparanza
-Species: dog
-Weight: 120.0 lbs
+Name: Rex
+Species: Dog
+Weight: 100.0 lbs
 Weight Category: Extra Large
-Daily food amount: 5.80 cups
-Weekly food amount: 40.60 cups
+Daily food amount: 3.00 cups
+Weekly food amount: 21.00 cups
+----------------------------------------
+Name: Bella
+Species: Cat
+Weight: 8.0 lbs
+Weight Category: Small
+Daily food amount: 0.60 cups
+Weekly food amount: 4.20 cups
 ----------------------------------------
 ========== Happy Tails Rescue Food Analysis ==========
-Total number of animals: 3
-Total weekly food required: 131.60 cups
-Average daily food amount: 6.27 cups
+Total number of animals: 4
+Total weekly food required: 36.40 cups
+Average daily food amount: 1.30 cups
 Animals at or Above the Daily Food Amount:
-Brian: 7.00
+Luna: 1.50
+Rex: 3.00
 =======================================

@@ -19,7 +19,7 @@ public class Iteration_02
 
 	public static void main(String[] args)
 	{
-		String fileName = "rescue3.txt";
+		String fileName = "rescue2.txt";
 		try {
 			//constructing the rescue center
 		RescueCenter center = new RescueCenter("Happy Tails Rescue", 5);
